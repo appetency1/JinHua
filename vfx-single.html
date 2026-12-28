@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单张 · 残响 — 特效精修 Demo（十日终焉）</title>
+<style>
+:root{--serif:"Noto Serif SC","Source Han Serif SC","STZhongsong","Songti SC","SimSun",serif;--bone:#efe5d0;--gold:#c9a25c;--amber:#ffb45a}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#030305;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--bone)}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:840px;transform-origin:center;overflow:hidden;background:
+  radial-gradient(75% 60% at 50% 42%, #140b0c 0%, #0a0709 46%, #050406 100%)}
+#fx{position:absolute;left:0;top:0;width:1280px;height:840px;display:block}
+.vignette{position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse 76% 72% at 50% 46%, transparent 40%, rgba(2,1,3,.5) 76%, rgba(1,1,2,.94) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.075;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hud{position:absolute;left:0;right:0;bottom:32px;display:flex;flex-direction:column;align-items:center;gap:11px;z-index:5;transition:opacity .4s}
+.hud.hide{opacity:0;pointer-events:none}
+.btn{cursor:pointer;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.34em;padding:0 30px;height:44px;color:#f0e0c0;
+  background:linear-gradient(180deg,rgba(46,22,15,.9),rgba(20,10,8,.94));border:1px solid rgba(201,162,92,.75);border-radius:3px;
+  box-shadow:inset 0 0 0 3px rgba(10,4,4,.8), inset 0 0 0 4px rgba(201,162,92,.22), 0 10px 24px rgba(0,0,0,.55), 0 0 26px rgba(180,50,30,.18);transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.18)}.btn:active{transform:scale(.97)}
+.hint{font-size:11px;letter-spacing:.2em;color:rgba(232,220,196,.36)}
+.tag{position:absolute;left:30px;top:28px;z-index:5;pointer-events:none}
+.tag .k{font-family:Georgia,serif;font-size:10px;letter-spacing:.36em;color:#9c503a}
+.tag .n{font-family:var(--serif);font-size:17px;letter-spacing:.22em;color:rgba(240,228,206,.8);margin-top:5px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div class="vignette"></div>
+  <div class="grain"></div>
+  <div class="tag"><div class="k">HAND READING · 仅自己可见</div><div class="n">单张 · 残响</div></div>
+  <div class="hud" id="hud">
+    <button class="btn" id="btn">重 播 · 单 张</button>
+    <span class="hint">点画面 / 空格 跳过 · R 重播 · 离线 bloom + 预烘焙粒子</span>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const stage=$('stage'), canvas=$('fx'), ctx=canvas.getContext('2d');
+const W=1280,H=840, DPR=Math.min(2,window.devicePixelRatio||1);
+canvas.width=W*DPR; canvas.height=H*DPR;
+// 低分辨率泛光缓冲
+const BC=document.createElement('canvas'); BC.width=W/3|0; BC.height=H/3|0; const bctx=BC.getContext('2d');
+const BL=1/3;
+let scale=1; function fit(){scale=Math.min(innerWidth/W,innerHeight/H);stage.style.transform='translate(-50%,-50%) scale('+scale+')';}
+addEventListener('resize',fit); fit();
+const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[(Math.random()*a.length)|0];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeInOut=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const easeOut=t=>1-Math.pow(1-t,3);
+const easeIn=t=>t*t*t;
+
+/* ================= 花色路径 ================= */
+const SUIT={'♠':'M50 6 C 37 21 9 45 9 66 C 9 79 18 87 28 87 C 36 87 42 83 46 77 C 45 87 42 92 34 98 L 66 98 C 58 92 55 87 54 77 C 58 83 64 87 72 87 C 82 87 91 79 91 66 C 91 45 63 21 50 6 Z','♥':'M50 90 C 22 68 6 48 6 30 C 6 15 17 6 29 6 C 38 6 46 11 50 20 C 54 11 62 6 71 6 C 83 6 94 15 94 30 C 94 48 78 68 50 90 Z','♦':'M50 4 L 88 50 L 50 96 L 12 50 Z','♣':'M50 8 C 60 8 68 16 68 26 C 68 31 66 35 63 38 C 67 36 71 35 76 35 C 87 35 95 43 95 54 C 95 65 87 73 76 73 C 70 73 65 71 62 67 C 63 77 66 86 74 94 L 26 94 C 34 86 37 77 38 67 C 35 71 30 73 24 73 C 13 73 5 65 5 54 C 5 43 13 35 24 35 C 29 35 33 36 37 38 C 34 35 32 31 32 26 C 32 16 40 8 50 8 Z'};
+const PATHS={}; for(const k in SUIT) PATHS[k]=new Path2D(SUIT[k]);
+const HAND=[['K','♦'],['8','♣'],['3','♠']];
+const isRed=s=>s==='♦'||s==='♥';
+
+/* ================= 预烘焙粒子贴图 ================= */
+function makeSprite(size,stops){
+  const c=document.createElement('canvas'); c.width=c.height=size; const x=c.getContext('2d');
+  const g=x.createRadialGradient(size/2,size/2,0,size/2,size/2,size/2);
+  stops.forEach(s=>g.addColorStop(s[0],s[1]));
+  x.fillStyle=g; x.beginPath(); x.arc(size/2,size/2,size/2,0,6.283); x.fill(); return c;
+}
+function makeStreak(w,h,color){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,w,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,color); g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g; x.filter='blur(1.2px)'; x.fillRect(0,h*.34,w,h*.32); return c;
+}
+const SPR={
+  emberBig: makeSprite(64,[[0,'rgba(255,248,230,1)'],[.22,'rgba(255,196,120,.95)'],[.5,'rgba(255,120,56,.42)'],[1,'rgba(255,80,30,0)']]),
+  ember:    makeSprite(48,[[0,'rgba(255,244,224,1)'],[.3,'rgba(255,176,96,.92)'],[.62,'rgba(230,80,36,.38)'],[1,'rgba(200,50,20,0)']]),
+  dust:     makeSprite(32,[[0,'rgba(255,236,200,.95)'],[.35,'rgba(255,190,110,.55)'],[1,'rgba(255,150,70,0)']]),
+  smoke:    makeSprite(128,[[0,'rgba(26,16,14,.55)'],[.55,'rgba(18,11,10,.3)'],[1,'rgba(10,6,6,0)']]),
+  halo:     makeSprite(256,[[0,'rgba(255,170,110,.34)'],[.35,'rgba(210,90,50,.14)'],[1,'rgba(160,50,26,0)']]),
+  cold:     makeSprite(32,[[0,'rgba(255,250,240,1)'],[.35,'rgba(255,225,180,.6)'],[1,'rgba(255,200,140,0)']])
+};
+const STREAK=makeStreak(160,20,'rgba(255,230,190,.95)');
+
+/* ================= 音频（WebAudio 合成） ================= */
+let AC=null;
+function ac(){ if(!AC){ try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } if(AC&&AC.state==='suspended')AC.resume(); return AC; }
+function noiseBuf(c,dur){const n=c.sampleRate*dur|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b;}
+let droneNodes=null;
+function startDrone(){
+  const c=ac(); if(!c||droneNodes) return; const t=c.currentTime;
+  const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.05,t+1.6);
+  const o1=c.createOscillator(); o1.type='sine'; o1.frequency.value=55;
+  const o2=c.createOscillator(); o2.type='sine'; o2.frequency.value=82.6; o2.detune.value=6;
+  const g2=c.createGain(); g2.gain.value=.4;
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination); o1.start(t); o2.start(t);
+  droneNodes={o1:o1,o2:o2,g:g,c:c};
+}
+function stopDrone(){ if(!droneNodes) return; try{ const c=droneNodes.c,t=c.currentTime; droneNodes.g.gain.cancelScheduledValues(t); droneNodes.g.gain.setValueAtTime(droneNodes.g.gain.value,t); droneNodes.g.gain.exponentialRampToValueAtTime(.0001,t+.5); droneNodes.o1.stop(t+.55); droneNodes.o2.stop(t+.55);}catch(e){} droneNodes=null; }
+function sfxTick(v){ const c=ac(); if(!c) return; const t=c.currentTime;
+  const s=c.createBufferSource(); s.buffer=noiseBuf(c,.09); const f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1800; f.Q.value=1.1;
+  const g=c.createGain(); g.gain.setValueAtTime(.001,t); g.gain.exponentialRampToValueAtTime(v||.12,t+.008); g.gain.exponentialRampToValueAtTime(.001,t+.09);
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+.1);
+  const o=c.createOscillator(), og=c.createGain(); o.type='sine'; o.frequency.setValueAtTime(170,t); o.frequency.exponentialRampToValueAtTime(70,t+.16); og.gain.setValueAtTime((v||.12)*2.6,t); og.gain.exponentialRampToValueAtTime(.001,t+.2); o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+.22);
+}
+function sfxChime(base,vol,dur){ const c=ac(); if(!c) return; const t=c.currentTime; base=base||660; vol=vol||.1; dur=dur||2.2;
+  [[1,.5],[2.01,.18],[3.02,.08],[4.18,.04]].forEach(function(p){ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.value=base*p[0]; o.detune.value=rand(-5,5);
+    g.gain.setValueAtTime(vol*p[1],t); g.gain.exponentialRampToValueAtTime(.0006,t+dur/(p[0]*.6+.6)); o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.1); });
+}
+function sfxBreath(dur,vol){ const c=ac(); if(!c) return; const t=c.currentTime; dur=dur||1.3;
+  const s=c.createBufferSource(); s.buffer=noiseBuf(c,dur+.2); const f=c.createBiquadFilter(); f.type='bandpass'; f.Q.value=.7;
+  f.frequency.setValueAtTime(420,t); f.frequency.exponentialRampToValueAtTime(1700,t+dur*.55); f.frequency.exponentialRampToValueAtTime(700,t+dur);
+  const g=c.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(vol||.08,t+dur*.5); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); s.stop(t+dur+.15);
+}
+function sfxSparkle(){ const c=ac(); if(!c) return; const t=c.currentTime;
+  [1568,1976,2349].forEach(function(fr,i){ const o=c.createOscillator(),g=c.createGain(); o.type='sine'; o.frequency.value=fr; g.gain.setValueAtTime(.0001,t+i*.07); g.gain.exponentialRampToValueAtTime(.022,t+i*.07+.01); g.gain.exponentialRampToValueAtTime(.0004,t+i*.07+.9); o.connect(g);g.connect(c.destination);o.start(t+i*.07);o.stop(t+i*.07+1); });
+}
+
+/* ================= 时间线常量 ================= */
+const T_FLIP=[700,880,1060], T_FLIPD=560;
+const T_WICK0=180, T_WICK1=700;
+const T_THREAD0=1780, T_THREAD1=3180;
+const T_HALO0=2360;
+const T_FADE0=3180;
+const T_TITLE0=3300, T_LED0=3560;
+const T_END=4600;
+
+let startT=0, playing=false, endHold=false, timers=[], lastFlip=-1, sparkleShot=false;
+const hud=$('hud');
+
+/* ================= 粒子与动态元素 ================= */
+const parts=[]; // 循环环境粒子（尘埃）
+let threadPts=null;
+
+function makeThread(){
+  const pts=[]; const cx=640, cy=470, L=330, N=150, seed=Math.random()*50;
+  for(let i=0;i<=N;i++){
+    const s=i/N;
+    const wob=s*Math.sin(s*7.2*Math.PI*1.0+seed)*26*s;
+    const x=cx + Math.sin(s*Math.PI*3.1+seed*.7)*44*s*(0.5+s) + wob*.3;
+    const y=cy - L*s - 14*Math.sin(s*5)*s;
+    pts.push([x,y]);
+  }
+  return pts;
+}
+function spawnAmbientDust(now){ // 环境微尘：慢、稀
+  if(parts.length>26) return;
+  parts.push({x:rand(360,920), y:rand(520,700), vx:rand(-6,6), vy:rand(-22,-9), r:rand(1.4,4.2), a:rand(.16,.5), ph:rand(0,6.28), sp:rand(.5,1.3), kind:'dust'});
+}
+function spawnEmberBit(x,y,vx,vy,r,life){
+  parts.push({x:x,y:y,vx:vx,vy:vy,r:r,a:1,ph:rand(0,6.28),sp:rand(.6,1.4),kind:'ember',life:life||1,max:life||1});
+}
+function spawnSmokeWisp(x,y){ parts.push({x:x,y:y,vx:rand(-4,4),vy:rand(-16,-8),r:rand(26,48),a:rand(.25,.45),kind:'smoke',life:1,max:1}); }
+
+function updateParts(ds){
+  for(let i=parts.length-1;i>=0;i--){
+    const p=parts[i];
+    if(p.kind==='dust'){
+      p.ph+=ds*p.sp; p.x+=p.vx*ds+Math.sin(p.ph)*6*ds; p.y+=p.vy*ds;
+      if(p.y<-20){ parts.splice(i,1); }
+    }else if(p.kind==='ember'){
+      p.life-=ds/ (p.max||1); p.ph+=ds*3; p.x+=p.vx*ds+Math.sin(p.ph)*14*ds; p.y+=p.vy*ds; p.vy*=Math.pow(.985,ds*60); p.vx*=Math.pow(.985,ds*60);
+      if(p.life<=0||p.y<-20) parts.splice(i,1);
+    }else if(p.kind==='smoke'){
+      p.life-=ds/2.6; p.x+=p.vx*ds; p.y+=p.vy*ds; p.vy*=.996; p.r+=10*ds;
+      if(p.life<=0) parts.splice(i,1);
+    }else if(p.kind==='mote'){ // 固定线性上浮
+      p.ph+=ds*p.sp; p.x+=p.vx*ds+Math.sin(p.ph)*5*ds; p.y+=p.vy*ds;
+      if(p.y<-20) parts.splice(i,1);
+    }
+  }
+}
+
+/* ================= 场景绘制 ================= */
+function roundRect(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+
+function drawCard(c,cx,cy,rot,flip,card){ // flip:0背面 → 1正面
+  const CW=170,CH=240;
+  c.save(); c.translate(cx,cy); c.rotate(rot);
+  const k=Math.cos(flip*Math.PI); const sx=Math.max(.02,Math.abs(k));
+  c.scale(sx,1);
+  const face=flip>.5;
+  // 投影
+  c.save(); c.shadowColor='rgba(0,0,0,.65)'; c.shadowBlur=26; c.shadowOffsetY=16;
+  roundRect(c,-CW/2,-CH/2,CW,CH,11); c.fillStyle='rgba(8,6,7,.01)'; c.fill(); c.restore();
+
+  if(!face){
+    // 牌背：玄漆 + 道珠
+    let g=c.createLinearGradient(0,-CH/2,0,CH/2); g.addColorStop(0,'#38201a'); g.addColorStop(.5,'#1c0f0c'); g.addColorStop(1,'#0d0707');
+    roundRect(c,-CW/2,-CH/2,CW,CH,11); c.fillStyle=g; c.fill();
+    c.strokeStyle='rgba(222,180,112,.62)'; c.lineWidth=1.4; c.stroke();
+    roundRect(c,-CW/2+9,-CH/2+9,CW-18,CH-18,6); c.strokeStyle='rgba(222,180,112,.24)'; c.lineWidth=1; c.stroke();
+    // 道珠眼
+    const ey=-6, rr=34;
+    let bg=c.createRadialGradient(-10,ey-11,2,0,ey,rr); bg.addColorStop(0,'#ff9d6e'); bg.addColorStop(.28,'#c53b22'); bg.addColorStop(.62,'#5a0f0a'); bg.addColorStop(1,'#120606');
+    c.beginPath(); c.arc(0,ey,rr,0,6.283); c.fillStyle=bg; c.fill();
+    c.strokeStyle='rgba(240,206,140,.85)'; c.lineWidth=1.6; c.beginPath(); c.arc(0,ey,rr,0,6.283); c.stroke();
+    c.strokeStyle='rgba(240,206,140,.28)'; c.lineWidth=1; c.beginPath(); c.arc(0,ey,rr+7,0,6.283); c.stroke();
+    c.beginPath(); c.arc(0,ey,rr*.42,0,6.283); c.fillStyle='#1a0705'; c.fill();
+    c.beginPath(); c.arc(-9,ey-10,6,0,6.283); c.fillStyle='rgba(255,236,210,.5)'; c.fill();
+  }else{
+    const red=isRed(card[1]);
+    let g=c.createLinearGradient(0,-CH/2,0,CH/2); g.addColorStop(0,'#231a15'); g.addColorStop(.55,'#130e0c'); g.addColorStop(1,'#0a0707');
+    roundRect(c,-CW/2,-CH/2,CW,CH,11); c.fillStyle=g; c.fill();
+    c.save(); roundRect(c,-CW/2,-CH/2,CW,CH,11); c.clip();
+    // 细纹
+    c.strokeStyle='rgba(222,180,112,.05)'; c.lineWidth=1;
+    for(let i=-6;i<=6;i++){ c.beginPath(); c.moveTo(i*30-CH/2,-CH/2); c.lineTo(i*30+CH/2,CH/2); c.stroke(); }
+    // 内部双框
+    roundRect(c,-CW/2+7,-CH/2+7,CW-14,CH-14,6); c.strokeStyle='rgba(222,180,112,.5)'; c.lineWidth=1.2; c.stroke();
+    roundRect(c,-CW/2+11,-CH/2+11,CW-22,CH-22,4); c.strokeStyle='rgba(222,180,112,.2)'; c.lineWidth=.8; c.stroke();
+    const ink=red?'#e24a2e':'#efe5d0';
+    c.fillStyle=ink;
+    // 大点数
+    c.font='700 104px "Palatino Linotype","Book Antiqua",Georgia,serif'; c.textAlign='center'; c.textBaseline='middle';
+    c.save(); c.shadowColor=red?'rgba(226,74,46,.45)':'rgba(239,229,208,.25)'; c.shadowBlur=16;
+    c.fillText(card[0],0,-22); c.restore();
+    // 花色（大）
+    c.save(); c.translate(-19,32); c.scale(.38,.38); c.fillStyle=ink; c.fill(PATHS[card[1]]); c.restore();
+    // 角标
+    c.font='700 23px Georgia,"Times New Roman",serif'; c.textAlign='left'; c.textBaseline='alphabetic';
+    c.fillStyle=ink; c.fillText(card[0],-CW/2+18,-CH/2+38);
+    c.save(); c.translate(-CW/2+24,-CH/2+46); c.scale(.16,.16); c.fill(PATHS[card[1]]); c.restore();
+    c.save(); c.translate(CW/2-18,CH/2-18); c.rotate(Math.PI);
+    c.font='700 23px Georgia,"Times New Roman",serif'; c.textAlign='left'; c.textBaseline='alphabetic';
+    c.fillStyle=ink; c.fillText(card[0],0,0);
+    c.save(); c.translate(6,10); c.scale(.16,.16); c.fill(PATHS[card[1]]); c.restore();
+    c.restore();
+    c.restore();
+    c.strokeStyle='rgba(222,180,112,.62)'; c.lineWidth=1.4; roundRect(c,-CW/2,-CH/2,CW,CH,11); c.stroke();
+  }
+  // 翻牌时的高光边缘
+  if(flip>0.05 && flip<0.95){
+    const glow=Math.sin(flip*Math.PI);
+    c.globalCompositeOperation='lighter';
+    roundRect(c,-CW/2,-CH/2,CW,CH,11); c.strokeStyle='rgba(255,225,170,'+(glow*.55).toFixed(3)+')'; c.lineWidth=2+glow*3; c.stroke();
+    c.globalCompositeOperation='source-over';
+  }
+  c.restore();
+}
+
+/* ================= 主循环 ================= */
+let lastT=performance.now(), TT=0, nowS=0;
+function frame(now){
+  const ds=Math.min(.05,(now-lastT)/1000); lastT=now; nowS+=ds;
+  TT = playing ? (now-startT) : (endHold ? T_END+1 : 0);
+
+  // 环境微尘生成
+  if(playing || endHold){ if(Math.random()<ds*7) spawnAmbientDust(now); }
+  updateParts(ds);
+
+  // 时间线事件（非状态机，纯按时间判定）
+  const flipped=[-1,-1,-1];
+  for(let i=0;i<3;i++){ const f=clamp((TT-T_FLIP[i])/T_FLIPD,0,1); flipped[i]=f; }
+  // 音效节拍
+  if(playing){
+    for(let i=0;i<3;i++){ const tt0=T_FLIP[i]+T_FLIPD*0.46; if(TT>=tt0 && lastFlip<i){ lastFlip=i; sfxTick(.13); } }
+    if(TT>=T_THREAD1-40 && !sparkleShot){ sparkleShot=true; sfxSparkle(); }
+  }
+
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+
+  /* ---- 背景光 ---- */
+  const bgA = playing ? clamp(TT/900,0,1)*.75 : (endHold?1:0);
+  const warm = clamp((TT-1600)/1400,0,1);
+  if(bgA>0){
+    let g=ctx.createRadialGradient(640,430,20,640,430,520);
+    g.addColorStop(0,'rgba(190,74,40,'+(0.20*bgA*(0.75+warm*0.45)).toFixed(3)+')');
+    g.addColorStop(.5,'rgba(120,36,22,'+(0.10*bgA).toFixed(3)+')');
+    g.addColorStop(1,'rgba(60,16,10,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
+  // 台面托光（牌下方）
+  if(bgA>0){
+    const fg=ctx.createRadialGradient(640,650,10,640,650,360);
+    fg.addColorStop(0,'rgba(255,170,100,'+(0.10*bgA*(0.6+warm*.5)).toFixed(3)+')'); fg.addColorStop(1,'rgba(255,150,90,0)');
+    ctx.save(); ctx.translate(640,650); ctx.scale(1,.34); ctx.translate(-640,-650); ctx.fillStyle=fg; ctx.fillRect(240,300,800,700); ctx.restore();
+  }
+
+  /* ---- 牌 ---- */
+  const cardBaseY = 500;
+  const drop = playing ? (1-clamp(TT/620,0,1)) : 0; // 入场时轻微上浮
+  for(let i=0;i<3;i++){
+    const cx=640+(i-1)*192, rot=[-7,0,7][i]*Math.PI/180;
+    // 翻牌落地小回弹
+    let bounce=0; const fp=flipped[i];
+    if(fp>=1){ const after=(TT-(T_FLIP[i]+T_FLIPD))/1000; if(after>=0&&after<0.5) bounce=-4*Math.sin(after*12)*Math.exp(-after*9); }
+    const y=cardBaseY + 30*drop*drop + bounce;
+    drawCard(ctx,cx,y,rot,flipped[i],HAND[i]);
+  }
+
+  /* ---- 发光元素收集到 bloom 缓冲 + 直接叠画 ---- */
+  bctx.setTransform(1,0,0,1,0,0); bctx.clearRect(0,0,BC.width,BC.height);
+  function emissive(c, k){
+    // k = 坐标系缩放（主画布 1 / bloom BL）
+    c.save();
+    // 1) 引线（从下方升起的细线，触到牌心）
+    if(playing && TT>=T_WICK0 && TT<T_WICK1+300){
+      const p=clamp((TT-T_WICK0)/(T_WICK1-T_WICK0),0,1);
+      const e=easeOut(p);
+      const y0=770, y1=470;
+      const yHead=lerp(y0,y1,e);
+      const fade=1-clamp((TT-T_WICK1)/300,0,1);
+      c.globalCompositeOperation='lighter';
+      const lg=c.createLinearGradient(640,y0,640,yHead);
+      lg.addColorStop(0,'rgba(255,170,90,0)'); lg.addColorStop(1,'rgba(255,226,180,'+(.85*fade).toFixed(3)+')');
+      c.strokeStyle=lg; c.lineWidth=2.2; c.beginPath(); c.moveTo(640,y0); c.lineTo(640,yHead); c.stroke();
+      c.globalAlpha=.75*fade;
+      const s=SPR.ember; c.drawImage(s,640-s.width*.45,yHead-s.height*.45,s.width*.9,s.height*.9);
+      c.globalAlpha=1;
+    }
+    // 2) 主金线（残响之线）
+    if(playing && TT>=T_THREAD0 && TT<T_FADE0+900){
+      if(!threadPts) threadPts=makeThread();
+      const p=clamp((TT-T_THREAD0)/(T_THREAD1-T_THREAD0),0,1);
+      const e=easeInOut(p);
+      const fadeOut=1-clamp((TT-T_FADE0)/900,0,1);
+      const N=threadPts.length-1;
+      const head=Math.floor(e*N);
+      c.globalCompositeOperation='lighter'; c.lineCap='round'; c.lineJoin='round';
+      // 光晕层
+      c.strokeStyle='rgba(255,150,80,'+(.28*fadeOut).toFixed(3)+')'; c.lineWidth=9;
+      c.beginPath(); for(let i=0;i<=head;i++){ const pt=threadPts[i]; if(i===0)c.moveTo(pt[0],pt[1]); else c.lineTo(pt[0],pt[1]); } c.stroke();
+      // 线芯
+      const g=c.createLinearGradient(0,470,0,180);
+      g.addColorStop(0,'rgba(255,180,110,'+(.15*fadeOut).toFixed(3)+')'); g.addColorStop(.6,'rgba(255,214,160,'+(.85*fadeOut).toFixed(3)+')'); g.addColorStop(1,'rgba(255,246,228,'+(.95*fadeOut).toFixed(3)+')');
+      c.strokeStyle=g; c.lineWidth=2.1;
+      c.beginPath(); for(let i=0;i<=head;i++){ const pt=threadPts[i]; if(i===0)c.moveTo(pt[0],pt[1]); else c.lineTo(pt[0],pt[1]); } c.stroke();
+      // 线首亮点
+      if(p<1){
+        const hp=threadPts[head];
+        c.globalAlpha=.95*fadeOut;
+        const es=SPR.ember; c.drawImage(es,hp[0]-18,hp[1]-18,36,36);
+        c.drawImage(es,hp[0]-34,hp[1]-34,68,68);
+        c.globalAlpha=1;
+      }else{
+        // 线散：顶端星屑
+      }
+      // 沿线星屑（静态随机点，由时间激活渐隐）
+      c.globalAlpha=1;
+    }
+    // 3) 环形光环（残响涟漪）
+    if(playing && TT>=T_HALO0){
+      const t=clamp((TT-T_HALO0)/1700,0,1);
+      if(t<1){
+        const e=easeOut(t);
+        c.globalCompositeOperation='lighter';
+        c.strokeStyle='rgba(255,205,150,'+(0.34*(1-t)).toFixed(3)+')'; c.lineWidth=1.6;
+        const rr=56+e*330; c.beginPath(); c.arc(640,470,rr,0,6.283); c.stroke();
+        c.strokeStyle='rgba(255,170,110,'+(0.2*(1-t)).toFixed(3)+')'; c.lineWidth=4;
+        c.beginPath(); c.arc(640,470,rr-4,0,6.283); c.stroke();
+      }
+      // 缓慢旋转的十日刻度盘（极淡）
+      const dial=clamp((TT-T_HALO0)/900,0,1);
+      c.globalCompositeOperation='lighter';
+      c.strokeStyle='rgba(201,162,92,'+(0.26*dial).toFixed(3)+')'; c.lineWidth=1;
+      for(let i=0;i<10;i++){ const a=(-90+i*36+nowS*4)*Math.PI/180; const r1=150,r2=i%5===0?164:158;
+        c.beginPath(); c.moveTo(640+Math.cos(a)*r1,470+Math.sin(a)*r1); c.lineTo(640+Math.cos(a)*r2,470+Math.sin(a)*r2); c.stroke(); }
+    }
+    // 4) 粒子
+    for(let i=0;i<parts.length;i++){
+      const p=parts[i];
+      c.globalCompositeOperation='lighter';
+      if(p.kind==='dust'){ const tw=.55+.45*Math.sin(p.ph*1.7); c.globalAlpha=p.a*tw; const s=SPR.dust; const sz=p.r*5; c.drawImage(s,p.x-sz/2,p.y-sz/2,sz,sz); }
+      else if(p.kind==='ember'){ c.globalAlpha=Math.min(1,p.life*2.2); const s=SPR.ember; const ang=Math.atan2(p.vy,p.vx); c.save(); c.translate(p.x,p.y); c.rotate(ang); c.drawImage(STREAK,-p.r*9,-p.r*.8,p.r*18,p.r*1.6); c.restore(); const sz=p.r*5; c.drawImage(SPR.cold,p.x-sz/2,p.y-sz/2,sz,sz); }
+      else if(p.kind==='mote'){ c.globalAlpha=p.a*Math.min(1,p.life*1.5); const sz=p.r*5; c.drawImage(SPR.dust,p.x-sz/2,p.y-sz/2,sz,sz); }
+      else if(p.kind==='smoke'){ c.globalCompositeOperation='source-over'; c.globalAlpha=p.life*p.a; const sz=p.r*2; c.drawImage(SPR.smoke,p.x-sz/2,p.y-sz/2,sz,sz); }
+    }
+    c.globalAlpha=1;
+    // 5) 翻牌瞬间的微光环
+    for(let i=0;i<3;i++){
+      const f=flipped[i]; if(f>.4 && f<1){ const t=(f-.4)/.6; const e=easeOut(t);
+        c.globalCompositeOperation='lighter';
+        c.strokeStyle='rgba(255,220,170,'+(0.4*(1-t)).toFixed(3)+')'; c.lineWidth=1.4;
+        c.beginPath(); c.arc(640+(i-1)*192, cardBaseY, 24+e*56,0,6.283); c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  // bloom 缓冲绘制（缩小坐标系）
+  bctx.save(); bctx.scale(BL,BL); emissive(bctx,BL); bctx.restore();
+
+  // 混合：先晕两遍，再叠清晰发光层
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  ctx.filter='blur(12px)'; ctx.globalAlpha=.85; ctx.drawImage(BC,0,0,W,H);
+  ctx.filter='blur(26px)'; ctx.globalAlpha=.55; ctx.drawImage(BC,0,0,W,H);
+  ctx.filter='none'; ctx.globalAlpha=.9; ctx.drawImage(BC,0,0,W,H);
+  ctx.restore();
+  emissive(ctx,1);
+
+  /* ---- 线散星屑（由时间驱动，不依赖粒子池）---- */
+  if(playing && TT>=T_FADE0){
+    const t=clamp((TT-T_FADE0)/1200,0,1);
+    if(threadPts){
+      ctx.save(); ctx.globalCompositeOperation='lighter';
+      for(let k=0;k<26;k++){
+        const idx=(k*37+11)%threadPts.length; const pt=threadPts[idx];
+        const delay=(idx/threadPts.length)*.4; const tp=clamp((t-delay)/.6,0,1); if(tp<=0) continue;
+        const e=easeOut(tp);
+        const x=pt[0]+Math.sin(k*1.7+nowS*.8)*22*e, y=pt[1]-e*80-k%5*6;
+        ctx.globalAlpha=(1-tp)*.85;
+        const sz=6+ (k%3)*4; ctx.drawImage(SPR.cold,x-sz/2,y-sz/2,sz,sz);
+      }
+      ctx.restore();
+    }
+  }
+
+  /* ---- 标题与 LED 文字 ---- */
+  // 竖排小签
+  if(playing && TT>=T_TITLE0 || endHold){
+    const t=playing? clamp((TT-T_TITLE0)/600,0,1) : 1;
+    const a=easeOut(t);
+    ctx.save(); ctx.globalAlpha=a;
+    const bx=988, by=462+ (1-a)*10;
+    ctx.strokeStyle='rgba(201,162,92,.72)'; ctx.lineWidth=1;
+    roundRect(ctx,bx-21,by-74,42,148,3); ctx.stroke();
+    ctx.strokeStyle='rgba(201,162,92,.24)'; roundRect(ctx,bx-17,by-70,34,140,2); ctx.stroke();
+    ctx.fillStyle='rgba(243,230,206,.95)'; ctx.font='700 26px "STZhongsong","Songti SC","SimSun",serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('单',bx,by-24); ctx.fillText('张',bx,by+22);
+    ctx.fillStyle='rgba(201,162,92,.75)'; ctx.font='10px Georgia,serif';
+    ctx.fillText('残',bx, by-58>by-74?by-60:by-58); ctx.fillText('响',bx,by+58);
+    ctx.restore();
+    const st2=playing? clamp((TT-(T_TITLE0+300))/500,0,1):1;
+    ctx.save(); ctx.globalAlpha=st2*.7; ctx.fillStyle='rgba(240,228,206,.7)'; ctx.font='11px "Microsoft YaHei",sans-serif'; ctx.textAlign='center';
+    ctx.fillText('仅 自 己 可 见', 988, 556); ctx.restore();
+  }
+  // 顶部细 LED 条
+  if(playing && TT>=T_LED0 || endHold){
+    const txt='听 到 了 · 一 缕 残 响';
+    const shown= endHold? txt.length : Math.floor(clamp((TT-T_LED0)/70,0,99));
+    const a=playing? clamp((TT-T_LED0)/300,0,1):1;
+    ctx.save(); ctx.globalAlpha=a;
+    const w=372, x=640-w/2, y=52;
+    roundRect(ctx,x,y,w,38,3); ctx.fillStyle='rgba(6,9,9,.82)'; ctx.fill();
+    ctx.strokeStyle='rgba(201,162,92,.5)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='rgba(255,180,90,.9)'; ctx.beginPath(); ctx.arc(x+18,y+19,3.2,0,6.283); ctx.fill();
+    ctx.fillStyle='rgba(255,180,90,.95)'; ctx.font='15px Consolas,"Courier New",monospace'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillText(txt.slice(0,shown), x+34, y+20);
+    ctx.restore();
+  }
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ================= 流程 ================= */
+function reset(){
+  parts.length=0; threadPts=null; lastFlip=-1; sparkleShot=false; endHold=false; playing=false;
+  stopDrone();
+  // 预置少量环境尘
+  for(let i=0;i<8;i++) parts.push({x:rand(360,920),y:rand(430,680),vx:rand(-5,5),vy:rand(-16,-7),r:rand(1.2,3.2),a:rand(.14,.4),ph:rand(0,6.28),sp:rand(.4,1.1),kind:'dust'});
+}
+function play(){
+  reset(); ac(); startDrone(); hud.classList.add('hide');
+  startT=performance.now(); playing=true; threadPts=makeThread();
+  // 引线升起时的烟缕与星屑
+  timers.forEach(clearTimeout); timers=[];
+  timers.push(setTimeout(function(){ sfxChime(587,.07,2.6); },T_FLIP[2]+240));
+  timers.push(setTimeout(function(){ sfxBreath(1.4,.075); },T_THREAD0-60));
+  timers.push(setTimeout(function(){ sfxChime(880,.055,2.8); },T_HALO0));
+  // 粒子节拍（用时间判定太碎，这里用定时器喷少量）
+  for(let k=0;k<26;k++) timers.push(setTimeout(function(){ if(!playing) return; const t=k/25; spawnEmberBit(640+Math.sin(t*Math.PI*3)*40*t+rand(-8,8), lerp(700,190,t*t*.9+t*.1), rand(-10,10), rand(-30,-10), rand(.8,2), rand(.5,1.1)); }, T_THREAD0+120+k*42));
+  for(let k=0;k<10;k++) timers.push(setTimeout(function(){ spawnSmokeWisp(640+rand(-14,14), rand(600,680)); }, T_WICK0+60+k*50));
+  timers.push(setTimeout(function(){ endShow(); },T_END));
+}
+function endShow(){
+  timers.forEach(clearTimeout); timers=[];
+  playing=false; endHold=true; hud.classList.remove('hide');
+  // 定格星屑：环境上浮微尘
+  parts.length=0;
+  for(let i=0;i<18;i++) parts.push({x:rand(360,920),y:rand(200,760),vx:rand(-5,5),vy:rand(-15,-5),r:rand(1.2,3.2),a:rand(.16,.55),ph:rand(0,6.28),sp:rand(.4,1.2),kind:'mote',life:99,max:99});
+}
+function skip(){ if(playing) endShow(); }
+
+$('btn').addEventListener('click',function(e){ e.stopPropagation(); play(); });
+stage.addEventListener('click',function(){ if(playing) skip(); });
+addEventListener('keydown',function(e){
+  if(e.code==='Space'){ e.preventDefault(); if(playing) skip(); else play(); }
+  if(e.key==='r'||e.key==='R') play();
+});
+reset();
+})();
+</script>
+</body>
+</html>

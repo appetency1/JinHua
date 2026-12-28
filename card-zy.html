@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>金花房 · 十日终焉主题牌面（三方向）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#08080a;color:#e8dfcf;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body{background:radial-gradient(110% 70% at 50% -10%,#1b1211 0%,#0a0909 55%,#060607 100%)}
+.page{max-width:1280px;margin:0 auto;padding:42px 28px 64px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(226,196,150,.16);padding-bottom:16px;margin-bottom:30px}
+.kicker{font-family:Georgia,serif;font-size:11px;letter-spacing:.4em;color:#a8563f;margin-bottom:8px}
+h1{margin:0;font-family:"Noto Serif SC","STZhongsong","Songti SC","SimSun",serif;font-weight:700;font-size:32px;letter-spacing:.14em;color:#f1e7d3}
+.hint{font-family:"Noto Serif SC","STZhongsong",serif;font-size:13px;letter-spacing:.24em;color:#c9a25c}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.col{border:1px solid rgba(226,196,150,.14);border-radius:6px;padding:22px 20px 20px;background:linear-gradient(180deg,rgba(28,18,16,.55),rgba(10,9,9,.7))}
+.no{font-family:Georgia,serif;font-size:12px;letter-spacing:.3em;color:#a8563f}
+h2{margin:6px 0 2px;font-family:"Noto Serif SC","STZhongsong",serif;font-size:24px;font-weight:700;letter-spacing:.1em;color:#f3e9d5}
+.meta{font-family:Georgia,serif;font-size:10.5px;letter-spacing:.2em;color:rgba(232,223,207,.45);margin-bottom:12px}
+.blurb{font-size:12.5px;line-height:1.85;color:rgba(232,223,207,.64);margin:0 0 14px;min-height:92px}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:8px 0 16px}
+.big{width:152px;height:220px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.6))}
+.big svg{width:100%;height:100%;display:block}
+.hand{display:flex;justify-content:center;gap:7px;padding:4px 0 12px}
+.hand .sm{width:78px;height:113px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.hand .sm svg{width:100%;height:100%;display:block}
+.tags{font-size:11px;letter-spacing:.08em;color:rgba(232,223,207,.48);line-height:1.9;margin-bottom:12px}
+.sw{display:flex;gap:6px;margin-bottom:16px}
+.sw i{width:15px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.vote{width:100%;height:40px;cursor:pointer;background:transparent;border:1px solid rgba(226,196,150,.4);color:#f1e7d3;border-radius:3px;
+  font-family:"Noto Serif SC","STZhongsong",serif;font-size:14px;letter-spacing:.32em;transition:.18s}
+.vote:hover{background:#c9a25c;color:#1a1108;border-color:#c9a25c}
+.foot{margin-top:30px;font-size:12px;line-height:1.9;color:rgba(232,223,207,.38);letter-spacing:.03em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 2.5 H5 M2.5 0 V5" stroke="#1a1512" stroke-width=".5" opacity=".28"/>
+    </pattern>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".55" fill="#23201c" opacity=".35"/>
+    </pattern>
+    <!-- A 兽面形 -->
+    <clipPath id="cA"><path d="M80 6 C112 6 140 30 142 70 C144 104 130 138 106 170 C96 184 88 198 80 204 C72 198 64 184 54 170 C30 138 16 104 18 70 C20 30 48 6 80 6 Z"/></clipPath>
+    <!-- B 票根形 -->
+    <clipPath id="cB"><path d="M24 6 H136 Q152 6 152 22 V72 A12 12 0 0 0 152 96 V210 Q152 226 136 226 H24 Q8 226 8 210 V96 A12 12 0 0 0 8 72 V22 Q8 6 24 6 Z"/></clipPath>
+    <!-- C 钟形 -->
+    <clipPath id="cC"><path d="M80 6 C62 6 46 12 38 30 C30 48 30 70 27 100 C24 130 20 158 12 174 L3 180 L3 202 H157 L157 180 L148 174 C140 158 136 130 133 100 C130 70 130 48 122 30 C114 12 98 6 80 6 Z"/></clipPath>
+    <radialGradient id="moonRed" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e25a3c"/><stop offset=".6" stop-color="#b5301c"/><stop offset="1" stop-color="#6e130c"/></radialGradient>
+    <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d5220"/><stop offset=".3" stop-color="#d8b271"/><stop offset=".55" stop-color="#9a7434"/><stop offset=".8" stop-color="#e3c184"/><stop offset="1" stop-color="#5e4519"/></linearGradient>
+    <linearGradient id="burlap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d3b1"/><stop offset=".55" stop-color="#cbb58c"/><stop offset="1" stop-color="#ab9269"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="page">
+  <header>
+    <div>
+      <div class="kicker">THEME · TEN DAYS FINALE · CARD STUDY 03</div>
+      <h1>十日终焉主题 · 牌面三方向</h1>
+    </div>
+    <div class="hint">回复 A / B / C</div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <div class="no">DIRECTION A</div>
+      <h2>兽面·麻布牌</h2>
+      <div class="meta">BURLAP MASK · STITCHED PRINT</div>
+      <p class="blurb">牌形直接裁成一张兽面轮廓，粗麻布底、墨线缝边、朱砂盖戳。花色不做实心填色，只压在中心一枚缝线圆章里；牌背是一张缝好的麻布兽面，眼孔镂空透出暗红。最有十二生肖面具的「套在脸上」的质感。</p>
+      <div class="stage"><div class="big" id="a-f"></div><div class="big" id="a-b"></div></div>
+      <div class="hand" id="a-h"></div>
+      <div class="tags">形状 · 兽面剪影<br>纸 · 粗麻布米色 / 朱砂暗红<br>工艺感 · 缝线、织纹、盖戳</div>
+      <div class="sw"><i style="background:#d5c3a0"></i><i style="background:#1a1512"></i><i style="background:#9c2218"></i><i style="background:#c9a25c"></i><i style="background:#6d130d"></i></div>
+      <button class="vote" onclick="vote(this,'A')">选 A</button>
+    </div>
+
+    <div class="col">
+      <div class="no">DIRECTION B</div>
+      <h2>道珠·票根牌</h2>
+      <div class="meta">DAO BEAD · TICKET STUB</div>
+      <p class="blurb">终焉之地的入场券 / 通行票：票根裁形，两侧半圆缺口，顶部一道朱砂抬头。正心是一颗玻璃质感「道」珠——红桃方块是血珠，黑桃梅花是墨青珠，花色收在珠心的虹膜环里。牌背只画一颗巨瞳，十二格虹膜对应十二生肖。最贴「三钱不值一文道」的设定味。</p>
+      <div class="stage"><div class="big" id="b-f"></div><div class="big" id="b-b"></div></div>
+      <div class="hand" id="b-h"></div>
+      <div class="tags">形状 · 票根（两侧半圆缺口）<br>纸 · 告示白 + 铅字黑 + 警示红<br>题眼 · 道＝眼球化形的玻璃珠</div>
+      <div class="sw"><i style="background:#e7dcc5"></i><i style="background:#23201c"></i><i style="background:#a92a1b"></i><i style="background:#39818f"></i><i style="background:#0f1517"></i></div>
+      <button class="vote" onclick="vote(this,'B')">选 B</button>
+    </div>
+
+    <div class="col">
+      <div class="no">DIRECTION C</div>
+      <h2>钟楼·刻度牌</h2>
+      <div class="meta">BELL TOWER · COUNTDOWN PLATE</div>
+      <p class="blurb">按巨钟剪影裁出的钟形牌：顶上一轮红月，牌心一圈十日刻度环着花色，底部一条琥珀色 LED 读字条。牌背是红月前的铜钟与十道声波。冷夜黑配旧铜色，对应「钟声一响，回响登场」。</p>
+      <div class="stage"><div class="big" id="c-f"></div><div class="big" id="c-b"></div></div>
+      <div class="hand" id="c-h"></div>
+      <div class="tags">形状 · 钟形剪影<br>底 · 夜黑 / 旧铜 / 血红月<br>题眼 · 十日刻度、回响声波、LED 屏</div>
+      <div class="sw"><i style="background:#12100e"></i><i style="background:#c9a25c"></i><i style="background:#b5301c"></i><i style="background:#ffb45a"></i><i style="background:#f0e6d2"></i></div>
+      <button class="vote" onclick="vote(this,'C')">选 C</button>
+    </div>
+  </div>
+
+  <div class="foot">说明：牌形、纹样、字标全部为原创手写矢量，只借《十日终焉》的世界术语（终焉之地、道、回响、十日、红月、兽面）与题材气质；定稿方向后，牌桌、筹码（道珠）、座位（兽面头像）、比牌与结算动效均按同一套语言重做。</div>
+</div>
+
+<script>
+const SUIT={
+  '♠':'M50 6 C 37 21 9 45 9 66 C 9 79 18 87 28 87 C 36 87 42 83 46 77 C 45 87 42 92 34 98 L 66 98 C 58 92 55 87 54 77 C 58 83 64 87 72 87 C 82 87 91 79 91 66 C 91 45 63 21 50 6 Z',
+  '♥':'M50 90 C 22 68 6 48 6 30 C 6 15 17 6 29 6 C 38 6 46 11 50 20 C 54 11 62 6 71 6 C 83 6 94 15 94 30 C 94 48 78 68 50 90 Z',
+  '♦':'M50 4 L 88 50 L 50 96 L 12 50 Z',
+  '♣':'M50 8 C 60 8 68 16 68 26 C 68 31 66 35 63 38 C 67 36 71 35 76 35 C 87 35 95 43 95 54 C 95 65 87 73 76 73 C 70 73 65 71 62 67 C 63 77 66 86 74 94 L 26 94 C 34 86 37 77 38 67 C 35 71 30 73 24 73 C 13 73 5 65 5 54 C 5 43 13 35 24 35 C 29 35 33 36 37 38 C 34 35 32 31 32 26 C 32 16 40 8 50 8 Z'
+};
+const RED=s=>s==='♥'||s==='♦';
+const VAL={A:14,K:13,Q:12,J:11}; const rv=r=>VAL[r]||+r; const pad=n=>String(n).padStart(2,'0');
+let UID=0; const uid=()=>'g'+(++UID);
+
+/* ================= A 兽面·麻布牌 ================= */
+const MASK='M80 6 C112 6 140 30 142 70 C144 104 130 138 106 170 C96 184 88 198 80 204 C72 198 64 184 54 170 C30 138 16 104 18 70 C20 30 48 6 80 6 Z';
+const A_INK='#211812', A_RED='#9c2218', A_GOLD='#8f6a34';
+function faceA(rank,suit){
+  const c=RED(suit)?A_RED:A_INK;
+  const st=(x,y,r,sz)=>`<g transform="translate(${x},${y}) rotate(${r})"><text text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="${sz}" fill="${c}" letter-spacing="1">${rank}</text><path d="${SUIT[suit]}" transform="translate(-8.6,4) scale(.172)" fill="${c}"/></g>`;
+  return `<svg viewBox="0 0 160 232">
+  <g clip-path="url(#cA)">
+    <rect width="160" height="232" fill="url(#burlap)"/>
+    <rect width="160" height="232" fill="url(#weave)"/>
+    <rect width="160" height="232" filter="url(#grain)" opacity=".5"/>
+  </g>
+  <path d="${MASK}" fill="none" stroke="${A_INK}" stroke-width="1.5" stroke-dasharray="6 4" opacity=".9"/>
+  <circle cx="80" cy="24" r="3.4" fill="none" stroke="${A_INK}" stroke-width="1.6"/>
+  ${st(35,64,0,30)}
+  ${st(125,180,180,30)}
+  <g transform="translate(80,116)">
+    <circle r="38" fill="none" stroke="${A_INK}" stroke-width="1.5" stroke-dasharray="5 3.6"/>
+    <circle r="33" fill="none" stroke="${A_INK}" stroke-width=".6" opacity=".6"/>
+    <circle r="30" fill="rgba(255,246,226,.22)"/>
+    <path d="${SUIT[suit]}" transform="translate(-31,-31) scale(.62)" fill="${c}"/>
+    <path d="${SUIT[suit]}" transform="translate(-31,-31) scale(.62)" fill="url(#weave)" opacity=".7"/>
+  </g>
+  <g transform="translate(80,172)">
+    <rect x="-8" y="-14" width="16" height="28" rx="2" fill="${A_RED}"/>
+    <rect x="-6" y="-12" width="12" height="24" rx="1" fill="none" stroke="#f3e2c4" stroke-width=".6" opacity=".8"/>
+    <text y="-2" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-size="9" font-weight="700" fill="#f6e7cb">终</text>
+    <text y="8" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-size="9" font-weight="700" fill="#f6e7cb">焉</text>
+  </g>
+  </svg>`;
+}
+function backA(){
+  return `<svg viewBox="0 0 160 232">
+  <g clip-path="url(#cA)">
+    <rect width="160" height="232" fill="#5c130c"/>
+    <rect width="160" height="232" fill="url(#weave)" opacity=".8"/>
+    <rect width="160" height="232" filter="url(#grain)" opacity=".45"/>
+  </g>
+  <path d="${MASK}" fill="none" stroke="#e9d8b6" stroke-width="1.2" stroke-dasharray="6 4.5" opacity=".55"/>
+  <g transform="translate(80,116) scale(.84) translate(-80,-105)">
+    <path d="${MASK}" fill="url(#burlap)" stroke="#1a1512" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <path d="${MASK}" fill="url(#weave)"/>
+    <path d="${MASK}" fill="none" stroke="rgba(26,21,18,.35)" stroke-width=".8"/>
+    <line x1="80" y1="30" x2="80" y2="60" stroke="#1a1512" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <line x1="80" y1="132" x2="80" y2="186" stroke="#1a1512" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <ellipse cx="60" cy="100" rx="10.5" ry="6.4" transform="rotate(-10 60 100)" fill="#1c0907"/>
+    <ellipse cx="100" cy="100" rx="10.5" ry="6.4" transform="rotate(10 100 100)" fill="#1c0907"/>
+    <path d="M57 99 l6 -1.6 M97 97.4 l6 1.6" stroke="#7c2016" stroke-width="1.1" opacity=".8"/>
+    <path d="M74 122 q6 5 12 0" fill="none" stroke="#1a1512" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M56 142 H104" stroke="#1a1512" stroke-width="1.3"/>
+    <g stroke="#1a1512" stroke-width="1.1"><path d="M62 137 v10 M70 137 v10 M78 137 v10 M86 137 v10 M94 137 v10"/></g>
+    <circle cx="80" cy="20" r="3.2" fill="#1c0907" stroke="#1a1512" stroke-width="1.4"/>
+    <path d="M80 22 v18" stroke="#1a1512" stroke-width="1.2"/>
+  </g>
+  <circle cx="56" cy="42" r="1.2" fill="#e9d8b6" opacity=".5"/><circle cx="108" cy="38" r="1" fill="#e9d8b6" opacity=".4"/><circle cx="116" cy="188" r="1.2" fill="#e9d8b6" opacity=".4"/><circle cx="44" cy="190" r="1" fill="#e9d8b6" opacity=".4"/>
+  </svg>`;
+}
+
+/* ================= B 道珠·票根牌 ================= */
+const B_INK='#23201c', B_RED='#a92a1b', B_BRASS='#a57d3f', B_PAPER='#e9dfc8';
+function faceB(rank,suit){
+  const red=RED(suit); const c=red?B_RED:B_INK; const g=uid();
+  const beadA=red?['#ff9470','#c62a1b','#560b07']:['#6fc0cf','#1d4b59','#081c24'];
+  const rgb=[];
+  for(let i=0;i<12;i++){ const h=6+(i*37+rv(rank)*11+(red?13:7))%22; rgb.push(`<rect x="${46+i*5.6}" y="${186+ (18-h)/2}" width="${i%3===0?1.8:1}" height="${h}" fill="${B_INK}"/>`); }
+  const idx=(x,y,rot)=>`<g transform="translate(${x},${y}) rotate(${rot})">
+    <text text-anchor="middle" font-family="Impact,'Arial Black',sans-serif" font-size="34" fill="${c}" letter-spacing=".5">${rank}</text>
+    <path d="${SUIT[suit]}" transform="translate(-8.4,6) scale(.168)" fill="${c}"/>
+  </g>`;
+  return `<svg viewBox="0 0 160 232">
+  <defs><radialGradient id="${g}" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="${beadA[0]}"/><stop offset=".5" stop-color="${beadA[1]}"/><stop offset="1" stop-color="${beadA[2]}"/></radialGradient></defs>
+  <g clip-path="url(#cB)">
+    <rect width="160" height="232" fill="${B_PAPER}"/>
+    <rect width="160" height="232" fill="url(#dots)"/>
+    <rect width="160" height="232" filter="url(#grain)" opacity=".38"/>
+    <rect x="0" y="14" width="160" height="19" fill="${B_RED}"/>
+  </g>
+  <rect x="12" y="13" width="136" height="206" rx="5" fill="none" stroke="${B_INK}" stroke-width=".8" opacity=".8"/>
+  <text x="80" y="27" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-size="8.4" letter-spacing="3" fill="#f3e7ce">终 焉 之 地 · 入 场 券</text>
+  ${idx(30,70,0)}
+  ${idx(130,166,180)}
+  <line x1="14" y1="88" x2="146" y2="88" stroke="${B_INK}" stroke-width=".6" stroke-dasharray="1.5 3.5" opacity=".55"/>
+  <g transform="translate(80,129)">
+    <circle r="42" fill="none" stroke="${B_INK}" stroke-width=".8" opacity=".55"/>
+    <circle r="39" fill="url(#${g})" stroke="${red?'#5a0d08':'#0a2229'}" stroke-width="1.2"/>
+    <ellipse cx="-13" cy="-16" rx="10" ry="5.5" transform="rotate(-28 -13 -16)" fill="rgba(255,255,255,.5)"/>
+    <circle r="26" fill="none" stroke="rgba(246,236,214,.6)" stroke-width=".7" stroke-dasharray="1 2.6"/>
+    <path d="${SUIT[suit]}" transform="translate(-19,-19) scale(.38)" fill="#f6ecd6" opacity=".95"/>
+    <path d="M-26 22 Q0 34 26 22" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/>
+  </g>
+  ${rgb.join('')}
+  <text x="80" y="213" text-anchor="middle" font-family="Georgia,serif" font-size="6.6" letter-spacing="1.6" fill="${B_INK}" opacity=".75">NO.${pad(rv(rank))}-${suit} · 1 道</text>
+  </svg>`;
+}
+function backB(){
+  const g=uid(), spokes=[];
+  for(let i=0;i<12;i++){ const a=i*Math.PI/6; spokes.push(`<line x1="${(Math.cos(a)*13).toFixed(1)}" y1="${(Math.sin(a)*13).toFixed(1)}" x2="${(Math.cos(a)*27).toFixed(1)}" y2="${(Math.sin(a)*27).toFixed(1)}" stroke="${B_BRASS}" stroke-width=".7" opacity=".9"/>`); }
+  const ticks=[]; for(let i=0;i<24;i++){ const a=i*Math.PI/12, r1=48, r2=i%6===0?55:51.5; ticks.push(`<line x1="${(Math.cos(a)*r1).toFixed(1)}" y1="${(Math.sin(a)*r1).toFixed(1)}" x2="${(Math.cos(a)*r2).toFixed(1)}" y2="${(Math.sin(a)*r2).toFixed(1)}" stroke="${B_BRASS}" stroke-width="${i%6===0?.9:.5}" opacity=".85"/>`); }
+  return `<svg viewBox="0 0 160 232">
+  <defs><radialGradient id="${g}" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#39525a"/><stop offset=".55" stop-color="#12252b"/><stop offset="1" stop-color="#050d10"/></radialGradient></defs>
+  <g clip-path="url(#cB)">
+    <rect width="160" height="232" fill="#0e1518"/>
+    <rect width="160" height="232" filter="url(#grain)" opacity=".4"/>
+  </g>
+  <rect x="12" y="13" width="136" height="206" rx="5" fill="none" stroke="${B_BRASS}" stroke-width=".8" opacity=".55"/>
+  <g transform="translate(80,116)">
+    ${ticks.join('')}
+    <circle r="46" fill="url(#${g})" stroke="${B_BRASS}" stroke-width="1"/>
+    <ellipse cx="-16" cy="-19" rx="12" ry="6.4" transform="rotate(-28 -16 -19)" fill="rgba(214,236,240,.34)"/>
+    ${spokes.join('')}
+    <circle r="27" fill="none" stroke="${B_BRASS}" stroke-width=".8"/>
+    <circle r="13" fill="#0b1a1f" stroke="${B_BRASS}" stroke-width="1"/>
+    <circle r="8" fill="#b12e1d"/>
+    <circle r="3" fill="#120706"/>
+    <circle cx="-2.6" cy="-2.8" r="1.5" fill="rgba(255,255,255,.75)"/>
+    <path d="M-30 30 Q0 44 30 30" fill="none" stroke="rgba(165,125,63,.55)" stroke-width="1"/>
+  </g>
+  <text x="80" y="192" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="8" letter-spacing="2" fill="#ffb45a">我 听 到 回 响</text>
+  <text x="80" y="211" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" letter-spacing="2" fill="${B_BRASS}">DAO · EYE OF THE CITY</text>
+  </svg>`;
+}
+
+/* ================= C 钟楼·刻度牌 ================= */
+const BELL='M80 6 C62 6 46 12 38 30 C30 48 30 70 27 100 C24 130 20 158 12 174 L3 180 L3 202 H157 L157 180 L148 174 C140 158 136 130 133 100 C130 70 130 48 122 30 C114 12 98 6 80 6 Z';
+const C_IVORY='#f0e6d2', C_BRASS='#c9a25c', C_RED='#c0392a', C_AMBER='#ffb45a';
+function faceC(rank,suit){
+  const red=RED(suit); const c=red?C_RED:C_IVORY;
+  const ticks=[]; for(let i=0;i<10;i++){ const y=66+i*13; ticks.push(`<line x1="24" y1="${y}" x2="30" y2="${y}" stroke="${C_BRASS}" stroke-width=".9" opacity=".55"/><line x1="136" y1="${y}" x2="130" y2="${y}" stroke="${C_BRASS}" stroke-width=".9" opacity=".55"/>`); }
+  const idx=(x,y,rot)=>`<g transform="translate(${x},${y}) rotate(${rot})">
+    <text text-anchor="middle" font-family="Palatino Linotype,'Book Antiqua',Georgia,serif" font-weight="700" font-size="31" fill="${c}">${rank}</text>
+    <path d="${SUIT[suit]}" transform="translate(-8.2,7) scale(.164)" fill="${c}"/>
+  </g>`;
+  const darks=[]; for(let i=0;i<10;i++){ const a=(-90+i*36)*Math.PI/180; const r1=43, r2=i%5===0?49:46; darks.push(`<line x1="${(Math.cos(a)*r1).toFixed(1)}" y1="${(Math.sin(a)*r1).toFixed(1)}" x2="${(Math.cos(a)*r2).toFixed(1)}" y2="${(Math.sin(a)*r2).toFixed(1)}" stroke="${C_BRASS}" stroke-width="${i%5===0?1.1:.7}" opacity=".9"/>`); }
+  return `<svg viewBox="0 0 160 232">
+  <g clip-path="url(#cC)">
+    <rect width="160" height="232" fill="#131210"/>
+    <rect x="0" y="0" width="160" height="232" filter="url(#grain)" opacity=".42"/>
+    <rect x="0" y="0" width="160" height="82" fill="#1b1512" opacity=".55"/>
+  </g>
+  <path d="${BELL}" fill="none" stroke="${C_BRASS}" stroke-width="1" opacity=".85"/>
+  <path d="${BELL}" transform="translate(80,118) scale(.935) translate(-80,-118)" fill="none" stroke="${C_BRASS}" stroke-width=".55" opacity=".55"/>
+  <circle cx="80" cy="40" r="16" fill="none" stroke="${C_RED}" stroke-width=".7" opacity=".45"/>
+  <circle cx="80" cy="40" r="11" fill="url(#moonRed)"/>
+  <circle cx="76" cy="37" r="2.2" fill="rgba(255,220,190,.35)"/>
+  ${ticks.join('')}
+  ${idx(33,76,0)}
+  ${idx(127,170,180)}
+  <g transform="translate(80,122)">
+    ${darks.join('')}
+    <circle r="42" fill="none" stroke="${C_BRASS}" stroke-width="1.2"/>
+    <circle r="31" fill="rgba(10,9,8,.55)" stroke="${C_BRASS}" stroke-width=".7"/>
+    <path d="${SUIT[suit]}" transform="translate(-23,-23) scale(.46)" fill="${c}"/>
+    <path d="M-33 12 Q0 38 33 12" fill="none" stroke="${C_BRASS}" stroke-width=".9" opacity=".55"/>
+    <path d="M-39 18 Q0 50 39 18" fill="none" stroke="${C_BRASS}" stroke-width=".8" opacity=".35"/>
+    <path d="M-45 24 Q0 62 45 24" fill="none" stroke="${C_BRASS}" stroke-width=".7" opacity=".22"/>
+  </g>
+  <g transform="translate(80,197)">
+    <rect x="-35" y="-8.5" width="70" height="17" rx="2.5" fill="#050807" stroke="${C_BRASS}" stroke-width=".7"/>
+    <text y="2.6" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="8" letter-spacing="1.6" fill="${C_AMBER}">听 到 回 响</text>
+  </g>
+  </svg>`;
+}
+function backC(){
+  const ticks=[]; for(let i=0;i<10;i++){ const a=(-90+i*36)*Math.PI/180; ticks.push(`<line x1="${(80+Math.cos(a)*60).toFixed(1)}" y1="${(100+Math.sin(a)*60).toFixed(1)}" x2="${(80+Math.cos(a)*(i%5===0?67:64)).toFixed(1)}" y2="${(100+Math.sin(a)*(i%5===0?67:64)).toFixed(1)}" stroke="${C_BRASS}" stroke-width="${i%5===0?1.1:.7}" opacity=".85"/>`); }
+  const arcs=[52,58,64].map((r,i)=>`<path d="M${80-r} ${104} A${r} ${r} 0 ${i?1:0} 1 ${80+r} ${104}" fill="none" stroke="${C_BRASS}" stroke-width="${.9-i*.22}" opacity="${.5-i*.12}"/>`).join('');
+  return `<svg viewBox="0 0 160 232">
+  <g clip-path="url(#cC)">
+    <rect width="160" height="232" fill="#0e0d0c"/>
+    <rect width="160" height="232" filter="url(#grain)" opacity=".42"/>
+  </g>
+  <path d="${BELL}" fill="none" stroke="${C_BRASS}" stroke-width="1" opacity=".8"/>
+  <circle cx="80" cy="100" r="52" fill="url(#moonRed)" opacity=".92"/>
+  <circle cx="80" cy="100" r="52" fill="none" stroke="${C_RED}" stroke-width="1.2" opacity=".7"/>
+  <circle cx="62" cy="82" r="8" fill="rgba(255,200,160,.16)"/>
+  <g>${ticks.join('')}${arcs}</g>
+  <g transform="translate(80,128) scale(.68) translate(-80,-104)">
+    <path d="M80 6 C62 6 46 12 38 30 C30 48 30 70 27 100 C24 130 20 158 12 174 L3 180 L3 202 H157 L157 180 L148 174 C140 158 136 130 133 100 C130 70 130 48 122 30 C114 12 98 6 80 6 Z" fill="url(#brassV)" stroke="#3a2a0e" stroke-width="1.6"/>
+    <path d="M80 6 C62 6 46 12 38 30 C30 48 30 70 27 100 C24 130 20 158 12 174 L3 180 L3 202 H157 L157 180 L148 174 C140 158 136 130 133 100 C130 70 130 48 122 30 C114 12 98 6 80 6 Z" fill="none" stroke="rgba(255,240,200,.35)" stroke-width=".8" transform="translate(0,1.5)"/>
+    <path d="M22 96 H138 M19 128 H141 M15 160 H145" stroke="rgba(40,28,8,.55)" stroke-width="1.6"/>
+    <path d="M40 96 V128 M120 96 V128 M46 128 V160 M114 128 V160" stroke="rgba(40,28,8,.3)" stroke-width=".8"/>
+    <path d="M56 60 Q80 68 104 60" fill="none" stroke="rgba(40,28,8,.4)" stroke-width="1.2"/>
+    <circle cx="80" cy="204" r="7" fill="#2a1e0a" stroke="${C_BRASS}" stroke-width="1.2"/>
+  </g>
+  <path d="M72 20 Q80 10 88 20" fill="none" stroke="${C_BRASS}" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="80" y="212" text-anchor="middle" font-family="Consolas,'Courier New',monospace" font-size="8.4" letter-spacing="3" fill="${C_AMBER}">第 十 日</text>
+  </svg>`;
+}
+
+document.getElementById('a-f').innerHTML=faceA('Q','♥');
+document.getElementById('a-b').innerHTML=backA();
+document.getElementById('a-h').innerHTML=[['K','♠'],['9','♣'],['Q','♥']].map(c=>`<div class="sm">${faceA(c[0],c[1])}</div>`).join('');
+document.getElementById('b-f').innerHTML=faceB('K','♠');
+document.getElementById('b-b').innerHTML=backB();
+document.getElementById('b-h').innerHTML=[['K','♠'],['9','♣'],['A','♦']].map(c=>`<div class="sm">${faceB(c[0],c[1])}</div>`).join('');
+document.getElementById('c-f').innerHTML=faceC('Q','♥');
+document.getElementById('c-b').innerHTML=backC();
+document.getElementById('c-h').innerHTML=[['K','♠'],['9','♣'],['Q','♥']].map(c=>`<div class="sm">${faceC(c[0],c[1])}</div>`).join('');
+
+function vote(btn,v){
+  document.querySelectorAll('.vote').forEach(b=>{ b.textContent='选 '+b.dataset.v; });
+  btn.textContent='已选 '+v;
+}
+document.querySelectorAll('.vote').forEach(b=>b.dataset.v=b.textContent.replace('选 ',''));
+</script>
+</body>
+</html>

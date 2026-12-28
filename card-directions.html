@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>金花房 · 牌面方向 02（原创主题）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#0b0c0f;color:#e9e2d3;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body{background:radial-gradient(120% 80% at 50% -10%,#16181d 0%,#0b0c0f 60%)}
+.page{max-width:1280px;margin:0 auto;padding:44px 28px 70px}
+header{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid rgba(230,220,200,.14);padding-bottom:18px;margin-bottom:34px}
+.eyebrow{font-family:Georgia,serif;font-size:11px;letter-spacing:.42em;color:#a08a62;margin-bottom:10px}
+h1{margin:0;font-family:"Noto Serif SC","STZhongsong","Songti SC","SimSun",serif;font-weight:700;font-size:34px;letter-spacing:.1em;color:#f0e8d6}
+.hint{font-family:"Noto Serif SC","STZhongsong",serif;font-size:13px;letter-spacing:.22em;color:#b9a884}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.col{border:1px solid rgba(230,220,200,.12);border-radius:4px;padding:24px 22px 22px;background:rgba(255,255,255,.018)}
+.no{font-family:Georgia,serif;font-size:12px;letter-spacing:.3em;color:#a08a62}
+.col h2{margin:6px 0 4px;font-family:"Noto Serif SC","STZhongsong","Songti SC","SimSun",serif;font-size:24px;font-weight:700;letter-spacing:.08em;color:#f3ecdc}
+.meta{font-family:Georgia,"Noto Serif SC",serif;font-size:11px;letter-spacing:.16em;color:rgba(233,226,211,.48);margin-bottom:14px}
+.blurb{font-size:12.5px;line-height:1.85;color:rgba(233,226,211,.66);margin:0 0 18px;min-height:70px}
+.stage{display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:14px 0 18px}
+.big{width:152px;height:228px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+.big svg{width:100%;height:100%;display:block}
+.hand{display:flex;justify-content:center;gap:7px;padding:8px 0 14px}
+.hand .sm{width:78px;height:117px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.hand .sm svg{width:100%;height:100%;display:block}
+.notes{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;letter-spacing:.08em;color:rgba(233,226,211,.5);margin-bottom:16px}
+.sw{display:flex;gap:6px;margin-bottom:18px}
+.sw i{width:14px;height:14px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.vote{width:100%;height:40px;cursor:pointer;background:transparent;border:1px solid rgba(230,220,200,.4);color:#f0e8d6;border-radius:3px;
+  font-family:"Noto Serif SC","STZhongsong",serif;font-size:14px;letter-spacing:.32em;transition:.18s}
+.vote:hover{background:#f0e8d6;color:#15130e;border-color:#f0e8d6}
+.foot{margin-top:34px;font-size:12px;line-height:1.9;color:rgba(233,226,211,.4);letter-spacing:.04em}
+</style>
+</head>
+<body>
+<!-- 全局 SVG 素材：花色路径 / 滤镜 / 图案 / 裁切形状 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="4" stroke="#ffffff" stroke-width=".7"/>
+    </pattern>
+    <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M8 0 H0 V8" fill="none" stroke="#e8f1f8" stroke-width=".4" opacity=".5"/>
+    </pattern>
+    <!-- 形状 1：拱窗 -->
+    <clipPath id="c1"><path d="M10 90 A70 76 0 0 1 150 90 L150 226 L142 236 L18 236 L10 226 Z"/></clipPath>
+    <!-- 形状 2：切角八方 -->
+    <clipPath id="c2"><polygon points="24,4 136,4 156,24 156,216 136,236 24,236 4,216 4,24"/></clipPath>
+    <!-- 形状 3：圭角牌 -->
+    <clipPath id="c3"><polygon points="48,4 112,4 156,28 156,214 132,236 28,236 4,214 4,28"/></clipPath>
+    <linearGradient id="blue2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4568"/><stop offset=".5" stop-color="#123650"/><stop offset="1" stop-color="#0c2940"/></linearGradient>
+    <linearGradient id="lacquer3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#221a15"/><stop offset=".55" stop-color="#140f0c"/><stop offset="1" stop-color="#0c0907"/></linearGradient>
+    <radialGradient id="wax3" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#c13b26"/><stop offset=".65" stop-color="#982417"/><stop offset="1" stop-color="#6f150c"/></radialGradient>
+    <radialGradient id="paper1" cx=".42" cy=".3" r=".9"><stop offset="0" stop-color="#f3ead6"/><stop offset=".7" stop-color="#e8dcc2"/><stop offset="1" stop-color="#d9caa9"/></radialGradient>
+  </defs>
+</svg>
+
+<div class="page">
+  <header>
+    <div>
+      <div class="eyebrow">CARD STUDY · SERIES 02 · ORIGINAL THEMES</div>
+      <h1>牌面方向 · 第二辑（原创主题，不套用现成 IP 图形）</h1>
+    </div>
+    <div class="hint">回复 01 / 02 / 03</div>
+  </header>
+
+  <div class="cols">
+    <div class="col">
+      <div class="no">DIRECTION 01</div>
+      <h2>雾都·秘仪塔罗</h2>
+      <div class="meta">ARCHED TAROT · LETTERPRESS 3-INK</div>
+      <p class="blurb">拱窗形塔罗牌，只用三种印墨：夜蓝黑、朱砂、米白纸。上端拱窗是夜色星象，牌心是黄铜刻度环托着雕版花色；讲究的是 19 世纪石版印刷的克制，不是发光魔法阵。</p>
+      <div class="stage"><div class="big" id="a-front"></div><div class="big" id="a-back"></div></div>
+      <div class="hand" id="a-hand"></div>
+      <div class="notes"><span>形状 · 尖顶拱窗</span><span>纸面 · 米白布纹</span><span>墨色 · 夜蓝 / 朱砂 / 旧金</span></div>
+      <div class="sw"><i style="background:#e8dcc2"></i><i style="background:#1b2432"></i><i style="background:#9e2b22"></i><i style="background:#a9854c"></i></div>
+      <button class="vote" onclick="vote(this,'01')">选 01</button>
+    </div>
+
+    <div class="col">
+      <div class="no">DIRECTION 02</div>
+      <h2>星轨·蓝晒星图</h2>
+      <div class="meta">CYANOTYPE PLANISPHERE · CHAMFERED PLATE</div>
+      <p class="blurb">切角八方的蓝晒图版：普鲁士蓝底、白色线稿、点铜色标注。花色不做实心图案，而是一张星座连线图＋星点；牌背是正儿八经的刻度星盘。偏天文仪器、现代一点。</p>
+      <div class="stage"><div class="big" id="b-front"></div><div class="big" id="b-back"></div></div>
+      <div class="hand" id="b-hand"></div>
+      <div class="notes"><span>形状 · 切角八方</span><span>底 · 蓝晒</span><span>线 · 月白 / 黄铜</span></div>
+      <div class="sw"><i style="background:#123650"></i><i style="background:#e8f1f8"></i><i style="background:#d9b877"></i><i style="background:#0c2940"></i></div>
+      <button class="vote" onclick="vote(this,'02')">选 02</button>
+    </div>
+
+    <div class="col">
+      <div class="no">DIRECTION 03</div>
+      <h2>玄门·圭角漆牌</h2>
+      <div class="meta">BLACK LACQUER · CINNABAR &amp; GOLD</div>
+      <p class="blurb">圭形黑漆牌，朱砂描线、鎏金勾边。牌心做成汉镜的规矩纹圆盘：四乳钉、八弧、外圈鎏金；花色用朱砂嵌金线。牌背只落一方朱砂大印，别的全留黑。</p>
+      <div class="stage"><div class="big" id="c-front"></div><div class="big" id="c-back"></div></div>
+      <div class="hand" id="c-hand"></div>
+      <div class="notes"><span>形状 · 圭角牌</span><span>底 · 黑漆</span><span>色 · 朱砂 / 鎏金</span></div>
+      <div class="sw"><i style="background:#16110e"></i><i style="background:#b23a24"></i><i style="background:#c9a25c"></i><i style="background:#efe2c6"></i></div>
+      <button class="vote" onclick="vote(this,'03')">选 03</button>
+    </div>
+  </div>
+
+  <div class="foot">说明：三个方向都是原创图形，只借「神秘学 / 星象仪 / 玄门器物」的题材气质，不搬《诡秘之主》的角色、标识与原画；等选定方向后，再按同一套形状语言延展牌桌、筹码、座位与比牌特效。</div>
+</div>
+
+<script>
+const SUIT={
+  '♠':'M50 6 C 37 21 9 45 9 66 C 9 79 18 87 28 87 C 36 87 42 83 46 77 C 45 87 42 92 34 98 L 66 98 C 58 92 55 87 54 77 C 58 83 64 87 72 87 C 82 87 91 79 91 66 C 91 45 63 21 50 6 Z',
+  '♥':'M50 90 C 22 68 6 48 6 30 C 6 15 17 6 29 6 C 38 6 46 11 50 20 C 54 11 62 6 71 6 C 83 6 94 15 94 30 C 94 48 78 68 50 90 Z',
+  '♦':'M50 4 L 88 50 L 50 96 L 12 50 Z',
+  '♣':'M50 8 C 60 8 68 16 68 26 C 68 31 66 35 63 38 C 67 36 71 35 76 35 C 87 35 95 43 95 54 C 95 65 87 73 76 73 C 70 73 65 71 62 67 C 63 77 66 86 74 94 L 26 94 C 34 86 37 77 38 67 C 35 71 30 73 24 73 C 13 73 5 65 5 54 C 5 43 13 35 24 35 C 29 35 33 36 37 38 C 34 35 32 31 32 26 C 32 16 40 8 50 8 Z'
+};
+const STARS={'♠':[[50,8],[12,64],[88,64],[50,94]],'♥':[[50,88],[8,30],[92,30],[50,16]],'♦':[[50,6],[12,50],[88,50],[50,94]],'♣':[[50,10],[9,56],[91,56],[50,94]]};
+const isRed=s=>s==='♥'||s==='♦';
+const rv=r=>({A:14,K:13,Q:12,J:11})[r]||+r;
+const pad=n=>String(n).padStart(2,'0');
+
+/* ============ 01 雾都·秘仪塔罗 ============ */
+const INK1='#1b2432', RED1='#9e2b22', PAPER1='#efe4cc', GOLD1='#a9854c';
+function mini1(x,y,rank,suit,rot){
+  const c=isRed(suit)?RED1:INK1;
+  const t=`rotate(${rot||0} ${x} ${y})`;
+  return `<g transform="${t}">
+    <rect x="${x-13}" y="${y-19}" width="26" height="36" rx="3" fill="${PAPER1}" stroke="${c}" stroke-width="1"/>
+    <text x="${x}" y="${y+2}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="19" fill="${c}">${rank}</text>
+    <path d="${SUIT[suit]}" transform="translate(${x-6.2},${y+6}) scale(.124)" fill="${c}"/>
+  </g>`;
+}
+function face1(rank,suit){
+  const c=isRed(suit)?RED1:INK1;
+  const stars=[[30,28],[52,20],[80,16],[108,24],[130,34],[40,44],[120,46],[64,36],[96,34]];
+  let ph='';[0,1,2,3,4].forEach(i=>{
+    const x=80+(i-2)*17, r=4.4;
+    if(i===0) ph+=`<circle cx="${x}" cy="214" r="${r}" fill="${INK1}"/>`;
+    else if(i===1) ph+=`<circle cx="${x}" cy="214" r="${r}" fill="none" stroke="${INK1}" stroke-width="1"/><path d="M${x} 209.6 A${r} ${r} 0 0 1 ${x} 218.4 Z" fill="${INK1}"/>`;
+    else if(i===2) ph+=`<circle cx="${x}" cy="214" r="${r}" fill="${INK1}" stroke="${INK1}" stroke-width="1"/><path d="M${x} 209.6 A${r} ${r} 0 0 0 ${x} 218.4 Z" fill="${PAPER1}"/>`;
+    else if(i===3) ph+=`<circle cx="${x}" cy="214" r="${r}" fill="none" stroke="${INK1}" stroke-width="1"/><path d="M${x} 209.6 A${r} ${r} 0 0 0 ${x} 218.4 Z" fill="${INK1}"/>`;
+    else ph+=`<circle cx="${x}" cy="214" r="${r}" fill="none" stroke="${INK1}" stroke-width="1"/>`;
+  });
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c1)">
+    <rect width="160" height="240" fill="url(#paper1)"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".28"/>
+    <rect width="160" height="100" fill="${INK1}"/>
+    <line x1="0" y1="100" x2="160" y2="100" stroke="${GOLD1}" stroke-width="1.6"/>
+  </g>
+  <g clip-path="url(#c1)" opacity=".9">
+    ${stars.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${(p[0]%3)+1}" fill="${PAPER1}" opacity=".75"/>`).join('')}
+    <text x="80" y="64" text-anchor="middle" font-family="Georgia,serif" font-size="10" letter-spacing="5" fill="${GOLD1}">✦ ✦ ✦</text>
+  </g>
+  <path d="M18 90 A62 68 0 0 1 142 90 L142 224 L134 232 L26 232 L18 224 Z" fill="none" stroke="${INK1}" stroke-width="1.2"/>
+  <path d="M22 90 A58 64 0 0 1 138 90 L138 222 L131 229 L29 229 L22 222 Z" fill="none" stroke="${INK1}" stroke-width=".5" opacity=".55"/>
+  ${mini1(31,60,rank,suit,0)}
+  ${mini1(129,180,rank,suit,180)}
+  <g transform="translate(80,150)">
+    <circle r="49" fill="none" stroke="${INK1}" stroke-width="1.2"/>
+    <circle r="44" fill="none" stroke="${GOLD1}" stroke-width=".7"/>
+    <g stroke="${INK1}" stroke-width=".8">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;return `<line x1="${Math.cos(a)*44.5}" y1="${Math.sin(a)*44.5}" x2="${Math.cos(a)*(i%6===0?39:41.5)}" y2="${Math.sin(a)*(i%6===0?39:41.5)}"/>`;}).join('')}</g>
+    <path d="${SUIT[suit]}" transform="translate(-32,-32) scale(.64)" fill="${c}"/>
+    <path d="${SUIT[suit]}" transform="translate(-32,-32) scale(.64)" fill="url(#hatch)" opacity=".16"/>
+    <circle r="2.4" fill="${GOLD1}"/>
+  </g>
+  ${ph}
+  </svg>`;
+}
+function back1(){
+  const stars=[[26,58],[46,40],[68,28],[92,32],[118,46],[134,66],[36,78],[122,84],[24,120],[136,150],[28,186],[132,196],[46,206],[112,210],[60,70],[100,66]];
+  let ph='';[0,1,2,3,4].forEach((i)=>{
+    const x=80+(i-2)*16, r=3.6;
+    ph+= i%2===0?`<circle cx="${x}" cy="208" r="${r}" fill="none" stroke="${GOLD1}" stroke-width="1"/><path d="M${x} ${208-r} A${r} ${r} 0 0 ${i===2?1:0} ${x} ${208+r} Z" fill="${GOLD1}"/>`
+      :`<circle cx="${x}" cy="208" r="${r}" fill="none" stroke="${GOLD1}" stroke-width="1"/><path d="M${x} ${208-r} A${r} ${r} 0 0 ${i===1?1:0} ${x} ${208+r} Z" fill="${GOLD1}"/>`;
+  });
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c1)">
+    <rect width="160" height="240" fill="#101725"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".32"/>
+    ${stars.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[0]%2?1.1:1.6}" fill="#e9d9b0" opacity=".7"/>`).join('')}
+    <path d="M80 30 l3 5 -3 5 -3 -5 z" fill="${GOLD1}"/>
+  </g>
+  <g clip-path="url(#c1)" transform="translate(80,136)">
+    <circle r="52" fill="none" stroke="${GOLD1}" stroke-width="1.4"/>
+    <circle r="46" fill="none" stroke="${GOLD1}" stroke-width=".7" opacity=".8"/>
+    <circle r="28" fill="none" stroke="${GOLD1}" stroke-width=".8" opacity=".85"/>
+    <g stroke="${GOLD1}" stroke-width=".9">${Array.from({length:24},(_,i)=>{const a=i*Math.PI/12;const L=i%6===0?52:48;return `<line x1="${Math.cos(a)*46}" y1="${Math.sin(a)*46}" x2="${Math.cos(a)*L}" y2="${Math.sin(a)*L}"/>`;}).join('')}</g>
+    <ellipse rx="52" ry="15" fill="none" stroke="${GOLD1}" stroke-width=".7" opacity=".7" transform="rotate(-24)"/>
+    <g fill="${GOLD1}"><path d="M0 -22 L4 -4 L22 0 L4 4 L0 22 L-4 4 L-22 0 L-4 -4 Z"/></g>
+    <g fill="none" stroke="${GOLD1}" stroke-width=".8" opacity=".85"><path d="M0 -32 L4 -10 L14 -14 L6 -4 L14 6 L2 6 L0 12 L-2 6 L-14 6 L-6 -4 L-14 -14 L-4 -10 Z"/></g>
+    <circle r="3" fill="${RED1}"/>
+  </g>
+  <path d="M18 90 A62 68 0 0 1 142 90 L142 224 L134 232 L26 232 L18 224 Z" fill="none" stroke="${GOLD1}" stroke-width="1.1" opacity=".85"/>
+  <path d="M22 90 A58 64 0 0 1 138 90 L138 222 L131 229 L29 229 L22 222 Z" fill="none" stroke="${GOLD1}" stroke-width=".5" opacity=".5"/>
+  ${ph}
+  </svg>`;
+}
+
+/* ============ 02 星轨·蓝晒星图 ============ */
+const BLUE='#e8f1f8', BRASS='#d9b877';
+function idx2(x,y,rank,suit,rot){
+  const ox=x-Math.round(rank.length*7.6), w=Math.round(rank.length*15.2);
+  return `<g transform="rotate(${rot} ${x} ${y})">
+    <text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="${BLUE}">${rank}</text>
+    <line x1="${x-w/2}" y1="${y+6}" x2="${x+w/2}" y2="${y+6}" stroke="${BRASS}" stroke-width="1.1"/>
+    <path d="${SUIT[suit]}" transform="translate(${x-8.4},${y+9}) scale(.168)" fill="none" stroke="${BLUE}" stroke-width="7" stroke-linejoin="round"/>
+  </g>`;
+}
+function face2(rank,suit){
+  const gx=80-0.74*50, gy=134-0.74*50;
+  const stars=STARS[suit].map(p=>`<circle cx="${(gx+p[0]*.74).toFixed(1)}" cy="${(gy+p[1]*.74).toFixed(1)}" r="2.1" fill="#ffffff"/><circle cx="${(gx+p[0]*.74).toFixed(1)}" cy="${(gy+p[1]*.74).toFixed(1)}" r="4.4" fill="none" stroke="${BLUE}" stroke-width=".5" opacity=".6"/>`).join('');
+  const micro='N° '+pad(rv(rank))+' · '+suit;
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c2)">
+    <rect width="160" height="240" fill="url(#blue2)"/>
+    <rect width="160" height="240" fill="url(#grid)" opacity=".28"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".3"/>
+    <g fill="none" stroke="${BLUE}" opacity=".42">
+      <circle cx="80" cy="134" r="66" stroke-width=".6"/><circle cx="80" cy="134" r="52" stroke-width=".7" stroke-dasharray="2 4"/>
+      <circle cx="80" cy="134" r="30" stroke-width=".6"/><circle cx="80" cy="134" r="14" stroke-width=".5" stroke-dasharray="1 3"/>
+      <path d="M6 134 H154 M80 62 V214" stroke-width=".5" opacity=".7"/>
+    </g>
+  </g>
+  <polygon points="26,10 134,10 150,26 150,214 134,230 26,230 10,214 10,26" fill="none" stroke="${BLUE}" stroke-width="1.1" opacity=".85"/>
+  <polygon points="29,14 131,14 146,29 146,211 131,226 29,226 14,211 14,29" fill="none" stroke="${BLUE}" stroke-width=".4" opacity=".4"/>
+  <text x="80" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="6.6" letter-spacing="3.4" fill="${BRASS}">ASTRVM · 星轨</text>
+  ${idx2(31,58,rank,suit,0)}
+  ${idx2(129,182,rank,suit,180)}
+  <g transform="translate(${gx},${gy}) scale(.74)">
+    <path d="${SUIT[suit]}" fill="none" stroke="${BLUE}" stroke-width="2" opacity=".9" stroke-dasharray="3 2"/>
+  </g>
+  ${stars}
+  <g transform="translate(80,134)"><circle r="66" fill="none" stroke="${BRASS}" stroke-width=".6" stroke-dasharray="1 7" opacity=".8" transform="rotate(8)"/></g>
+  <text x="80" y="219" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" letter-spacing="2.4" fill="${BRASS}">${micro}</text>
+  </svg>`;
+}
+function back2(){
+  const ticks=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24;const L=i%6===0?58:(i%2===0?54:56);return `<line x1="${(80+Math.cos(a)*49).toFixed(1)}" y1="${(132+Math.sin(a)*49).toFixed(1)}" x2="${(80+Math.cos(a)*L).toFixed(1)}" y2="${(132+Math.sin(a)*L).toFixed(1)}" stroke="${BRASS}" stroke-width="${i%6===0?1.1:.6}"/>`;}).join('');
+  const pts=Array.from({length:8},(_,i)=>{const a=-Math.PI/2+i*Math.PI/4; const r=i%2===0?46:30; return `${(80+Math.cos(a)*r).toFixed(1)},${(132+Math.sin(a)*r).toFixed(1)}`;}).join(' ');
+  const inner=Array.from({length:8},(_,i)=>{const a=-Math.PI/2+i*Math.PI/4; const r=i%2===0?23:14; return `${(80+Math.cos(a)*r).toFixed(1)},${(132+Math.sin(a)*r).toFixed(1)}`;}).join(' ');
+  const stars=[[22,60],[36,36],[66,22],[96,24],[122,38],[140,66],[20,190],[138,206],[46,214],[112,216],[30,160],[136,166]];
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c2)">
+    <rect width="160" height="240" fill="url(#blue2)"/>
+    <rect width="160" height="240" fill="url(#grid)" opacity=".22"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".3"/>
+    ${stars.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.5" fill="${BLUE}" opacity=".7"/>`).join('')}
+    <circle cx="80" cy="132" r="64" fill="none" stroke="${BLUE}" stroke-width=".6" opacity=".5"/>
+    <path d="M8 132 H152 M80 60 V204" stroke="${BLUE}" stroke-width=".5" opacity=".4"/>
+  </g>
+  ${ticks}
+  <circle cx="80" cy="132" r="49" fill="none" stroke="${BLUE}" stroke-width=".8" opacity=".8"/>
+  <circle cx="80" cy="132" r="30" fill="none" stroke="${BRASS}" stroke-width=".7" stroke-dasharray="2 3"/>
+  <polygon points="${pts}" fill="${BRASS}" opacity=".95"/>
+  <polygon points="${inner}" fill="${BLUE}" opacity=".9"/>
+  <circle cx="80" cy="132" r="6" fill="${BRASS}"/><circle cx="80" cy="132" r="2.6" fill="#123650"/>
+  <polygon points="26,10 134,10 150,26 150,214 134,230 26,230 10,214 10,26" fill="none" stroke="${BLUE}" stroke-width="1.1" opacity=".85"/>
+  <polygon points="29,14 131,14 146,29 146,211 131,226 29,226 14,211 14,29" fill="none" stroke="${BLUE}" stroke-width="1" opacity=".9"/>
+  <text x="80" y="27" text-anchor="middle" font-family="Georgia,serif" font-size="6.6" letter-spacing="3.4" fill="${BRASS}">ASTRVM · 金花房</text>
+  <text x="80" y="219" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" letter-spacing="2.4" fill="${BRASS}">MMXXVI · NO.24</text>
+  </svg>`;
+}
+
+/* ============ 03 玄门·圭角漆牌 ============ */
+const LAC='#c9a25c', CIN='#b23a24', IVORY='#efe2c6';
+function idx3(x,y,rank,suit,rot){
+  const c=isRed(suit)?'#d2513a':LAC;
+  return `<g transform="rotate(${rot} ${x} ${y})">
+    <text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="26" fill="${LAC}">${rank}</text>
+    <path d="${SUIT[suit]}" transform="translate(${x-8.2},${y+6}) scale(.164)" fill="${c}" stroke="${LAC}" stroke-width="2" paint-order="stroke"/>
+  </g>`;
+}
+function fret(x,y,r){
+  return `<g transform="translate(${x},${y}) rotate(${r})" fill="none" stroke="${LAC}" stroke-width="1" opacity=".85"><path d="M0 11 V0 H11 M3.5 8 V3.5 H8"/></g>`;
+}
+function face3(rank,suit){
+  const col=isRed(suit)?CIN:IVORY;
+  let arcs='';
+  for(let i=0;i<8;i++){
+    const a0=(i*45+6)*Math.PI/180, a1=(i*45+39)*Math.PI/180;
+    const R=38.5,r=34;
+    const x0=80+Math.cos(a0)*R,y0=148+Math.sin(a0)*R,x1=80+Math.cos(a1)*R,y1=148+Math.sin(a1)*R;
+    const x2=80+Math.cos(a1)*r,y2=148+Math.sin(a1)*r,x3=80+Math.cos(a0)*r,y3=148+Math.sin(a0)*r;
+    arcs+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A38.5 38.5 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A34 34 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)} Z" fill="none" stroke="${LAC}" stroke-width=".8" opacity=".8"/>`;
+  }
+  const bosses=[0,90,180,270].map(d=>{const a=d*Math.PI/180;return `<circle cx="${(80+Math.cos(a)*44).toFixed(1)}" cy="${(148+Math.sin(a)*44).toFixed(1)}" r="2.6" fill="${CIN}" stroke="${LAC}" stroke-width=".9"/>`;}).join('');
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c3)">
+    <rect width="160" height="240" fill="url(#lacquer3)"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".22"/>
+    <rect x="6" y="4" width="148" height="150" fill="${LAC}" opacity=".045"/>
+  </g>
+  <polygon points="50,9 110,9 151,31 151,212 130,231 30,231 9,212 9,31" fill="none" stroke="${LAC}" stroke-width="1.2" opacity=".9"/>
+  <polygon points="53,14 107,14 145,34 145,209 127,225 33,225 15,209 15,34" fill="none" stroke="${CIN}" stroke-width=".9" opacity=".85"/>
+  ${fret(22,40,0)}${fret(138,40,90)}${fret(138,192,180)}${fret(22,192,270)}
+  ${idx3(31,64,rank,suit,0)}
+  ${idx3(129,176,rank,suit,180)}
+  <g transform="translate(80,148)">
+    <circle r="47" fill="none" stroke="${LAC}" stroke-width="1.3"/>
+    <circle r="42" fill="none" stroke="${CIN}" stroke-width="1.8"/>
+    <circle r="31" fill="rgba(8,6,4,.55)" stroke="${LAC}" stroke-width=".7" opacity=".95"/>
+    ${arcs}${bosses}
+    <path d="${SUIT[suit]}" transform="translate(-30,-30) scale(.6)" fill="${col}" stroke="${LAC}" stroke-width="1.1" paint-order="stroke" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(80,215)" opacity=".9">
+    <g stroke="${LAC}" stroke-width="1.4"><line x1="-13" y1="0" x2="13" y2="0"/><line x1="-13" y1="-6" x2="-2" y2="-6"/><line x1="2" y1="-6" x2="13" y2="-6"/><line x1="-13" y1="-12" x2="13" y2="-12"/></g>
+  </g>
+  </svg>`;
+}
+function back3(){
+  const dots=Array.from({length:10},(_,i)=>`<circle cx="${80+Math.cos(i*1.7)*0}" cy="0" r="1" fill="${LAC}"/>`).join('');
+  const stars=[[24,52],[40,30],[120,30],[136,52],[24,214],[136,214],[50,222],[110,222]];
+  return `<svg viewBox="0 0 160 240"><g clip-path="url(#c3)">
+    <rect width="160" height="240" fill="url(#lacquer3)"/>
+    <rect width="160" height="240" filter="url(#grain)" opacity=".25"/>
+    ${stars.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.3" fill="${LAC}" opacity=".65"/>`).join('')}
+  </g>
+  <polygon points="50,9 110,9 151,31 151,212 130,231 30,231 9,212 9,31" fill="none" stroke="${LAC}" stroke-width="1.2" opacity=".9"/>
+  <polygon points="53,14 107,14 145,34 145,209 127,225 33,225 15,209 15,34" fill="none" stroke="${CIN}" stroke-width=".9" opacity=".85"/>
+  ${fret(24,42,0)}${fret(136,42,90)}${fret(136,194,180)}${fret(24,194,270)}
+  <g transform="translate(80,122) rotate(-3)">
+    <rect x="-32" y="-32" width="64" height="64" rx="7" fill="url(#wax3)" stroke="#e6bf85" stroke-width="1.2"/>
+    <rect x="-26.5" y="-26.5" width="53" height="53" rx="4" fill="none" stroke="${IVORY}" stroke-width="1" opacity=".85"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-weight="700" font-size="24" fill="${IVORY}">金</text>
+    <text x="0" y="21" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-weight="700" font-size="24" fill="${IVORY}">花</text>
+  </g>
+  <text x="80" y="172" text-anchor="middle" font-family="STZhongsong,SimSun,serif" font-size="8" letter-spacing="6" fill="${LAC}" opacity=".85">金花房</text>
+  </svg>`;
+}
+
+const handA=[['K','♠'],['9','♠'],['Q','♥']];
+document.getElementById('a-front').innerHTML=face1('Q','♥');
+document.getElementById('a-back').innerHTML=back1();
+document.getElementById('a-hand').innerHTML=handA.map(c=>`<div class="sm">${face1(c[0],c[1])}</div>`).join('');
+document.getElementById('b-front').innerHTML=face2('K','♠');
+document.getElementById('b-back').innerHTML=back2();
+document.getElementById('b-hand').innerHTML=[['K','♠'],['9','♠'],['A','♦']].map(c=>`<div class="sm">${face2(c[0],c[1])}</div>`).join('');
+document.getElementById('c-front').innerHTML=face3('Q','♥');
+document.getElementById('c-back').innerHTML=back3();
+document.getElementById('c-hand').innerHTML=[['K','♠'],['9','♠'],['Q','♥']].map(c=>`<div class="sm">${face3(c[0],c[1])}</div>`).join('');
+
+function vote(btn,v){
+  document.querySelectorAll('.vote').forEach(b=>{b.textContent='选 '+b.dataset.v;});
+  btn.textContent='已选 '+v;
+  btn.dataset.v=v;
+}
+document.querySelectorAll('.vote').forEach(b=>b.dataset.v=b.textContent.replace('选 ',''));
+</script>
+</body>
+</html>
